@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXPRIX — Expression Evaluation System | Stack DSA</title>
+  <meta name="description" content="EXPRIX: Interactive Expression Evaluation System demonstrating Infix to Postfix conversion and Stack-based evaluation for Data Structures and Applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows & Animated Math Backdrop -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+    <div class="grid-overlay"></div>
+    <div id="floating-math-layer" class="floating-math-layer"></div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="EXPRIX Home">
+        <div class="brand-logo">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#8b5cf6" />
+                <stop offset="100%" stop-color="#3b82f6" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#logoGrad)" fill-opacity="0.16" stroke="url(#logoGrad)" stroke-width="1.75"/>
+            <path d="M11 12H25M11 18H21M11 24H25" stroke="url(#logoGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="25" cy="18" r="2.2" fill="#60a5fa"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">EXPRIX</span>
+          <span class="brand-tag">DSA • STACK</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-section="home">Home</a>
+        <a href="#evaluator" class="nav-link" data-section="evaluator">Evaluator</a>
+        <a href="#learn" class="nav-link" data-section="learn">Learn Stacks</a>
+        <a href="#algorithms" class="nav-link" data-section="algorithms">Algorithms</a>
+        <a href="#about" class="nav-link" data-section="about">About Project</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#evaluator" class="btn btn-sm btn-primary nav-cta">Launch Studio</a>
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== SECTION 1: HOME / HERO ==================== -->
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            3rd Semester Engineering • Data Structures &amp; Applications
+          </div>
+          <h1 class="hero-title">
+            Expression Evaluation System
+          </h1>
+          <p class="hero-subtitle">
+            Understand, Convert and Evaluate Mathematical Expressions.
+          </p>
+          <p class="hero-description">
+            <strong>EXPRIX</strong> is an interactive Stack-powered visualization studio built to demystify how compilers and calculators parse human-readable <em>Infix</em> expressions into <em>Postfix</em> notation and compute results step by step using LIFO memory mechanics.
+          </p>
+          <div class="hero-buttons">
+            <a href="#evaluator" class="btn btn-primary btn-lg" id="start-evaluating-btn">
+              <span>Start Evaluating</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#learn" class="btn btn-glass btn-lg" id="learn-stacks-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              <span>Learn About Stacks</span>
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-pill">
+              <span class="metric-value">O(n)</span>
+              <span class="metric-label">Linear Time Scan</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-value">LIFO</span>
+              <span class="metric-label">Stack Architecture</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-value">5 Ops</span>
+              <span class="metric-label">+ − * / % &amp; ( )</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Live Preview Card -->
+        <div class="hero-preview glass-card">
+          <div class="preview-header">
+            <div class="window-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="preview-title">expr_trace.stack</span>
+            <span class="badge-live">LIVE ENGINE</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-row">
+              <span class="preview-label">Infix Input</span>
+              <code class="preview-code">(5 + 3) * 2</code>
+            </div>
+            <div class="preview-arrow">↓ Stack Conversion</div>
+            <div class="preview-row">
+              <span class="preview-label">Postfix Output</span>
+              <code class="preview-code accent">5 3 + 2 *</code>
+            </div>
+            <div class="preview-stack-demo">
+              <div class="mini-stack-title">Postfix Evaluation Trace</div>
+              <div class="mini-stack-steps">
+                <div class="mini-step"><code>PUSH 5</code><span>Stack: [5]</span></div>
+                <div class="mini-step"><code>PUSH 3</code><span>Stack: [5, 3]</span></div>
+                <div class="mini-step highlight"><code>OP (+)</code><span>5 + 3 = 8 → [8]</span></div>
+                <div class="mini-step"><code>PUSH 2</code><span>Stack: [8, 2]</span></div>
+                <div class="mini-step highlight"><code>OP (*)</code><span>8 * 2 = 16 → [16]</span></div>
+              </div>
+            </div>
+            <div class="preview-result">
+              <span>Final Answer</span>
+              <strong>16</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Highlights Strip -->
+      <div class="container feature-strip">
+        <div class="glass-card feature-card">
+          <div class="feature-icon icon-purple">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Infix → Postfix</h3>
+          <p>Automatic operator precedence &amp; parenthesis handling with token-by-token stack trace.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon icon-blue">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="16" width="16" height="4" rx="1"/></svg>
+          </div>
+          <h3>Animated Stack</h3>
+          <p>Watch every PUSH, POP, and TOP pointer shift live in real time as expressions execute.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon icon-indigo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>Step-by-Step Control</h3>
+          <p>Navigate forward, backward, auto-play, or reset any step to study every operation closely.</p>
+        </div>
+        <div class="glass-card feature-card">
+          <div class="feature-icon icon-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Smart Validation</h3>
+          <p>Detects mismatched brackets, malformed operators, invalid characters, and division by zero.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: EVALUATOR & STACK STUDIO ==================== -->
+    <section id="evaluator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Workspace</span>
+          <h2 class="section-title">Expression Evaluator &amp; Stack Visualizer</h2>
+          <p class="section-desc">Enter any arithmetic expression using <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, and parentheses <code>( )</code> to evaluate, convert to postfix, and trace every stack operation.</p>
+        </div>
+
+        <!-- Calculator Input Panel -->
+        <div class="glass-card evaluator-panel">
+          <form id="eval-form" class="eval-form" novalidate>
+            <div class="input-wrapper">
+              <label for="expression-input" class="sr-only">Mathematical Expression</label>
+              <span class="input-prefix">f(x) =</span>
+              <input
+                type="text"
+                id="expression-input"
+                class="expr-input"
+                value="(5+3)*2"
+                placeholder="Enter expression e.g. (5+3)*2 or 10+20/5"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" id="clear-btn" class="btn-icon-clear" title="Clear expression" aria-label="Clear expression">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+            <div class="eval-actions">
+              <button type="submit" id="evaluate-btn" class="btn btn-primary btn-eval">
+                <span class="btn-spinner" id="eval-spinner" aria-hidden="true"></span>
+                <span id="eval-btn-text">Evaluate</span>
+              </button>
+              <button type="button" id="clear-all-btn" class="btn btn-glass">Clear</button>
+            </div>
+          </form>
+
+          <!-- Example Expressions -->
+          <div class="examples-bar">
+            <span class="examples-label">Try Examples:</span>
+            <div class="example-chips" id="example-chips">
+              <button type="button" class="chip active" data-expr="(5+3)*2">(5+3)*2</button>
+              <button type="button" class="chip" data-expr="10+20/5">10+20/5</button>
+              <button type="button" class="chip" data-expr="(8+2)*(6-3)">(8+2)*(6-3)</button>
+              <button type="button" class="chip" data-expr="15%4+2*6">15%4+2*6</button>
+              <button type="button" class="chip" data-expr="((4+6)*2-5)/3">((4+6)*2-5)/3</button>
+              <button type="button" class="chip chip-warn" data-expr="10/0" title="Test Division by Zero">10/0 (Err)</button>
+              <button type="button" class="chip chip-warn" data-expr="(5+3" title="Test Syntax Error">(5+3 (Err)</button>
+            </div>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="error-banner" class="error-banner hidden" role="alert">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong id="error-title">Invalid Expression</strong>
+              <p id="error-message">Please check your syntax.</p>
+            </div>
+          </div>
+
+          <!-- Summary Output Cards -->
+          <div class="summary-grid" id="summary-grid">
+            <div class="summary-tile">
+              <span class="tile-label">Infix Expression</span>
+              <code class="tile-value" id="res-infix">(5+3)*2</code>
+            </div>
+            <div class="summary-tile">
+              <span class="tile-label">Postfix Expression</span>
+              <div class="tile-postfix-wrap">
+                <code class="tile-value accent-purple" id="res-postfix">5 3 + 2 *</code>
+                <span class="compact-badge" id="res-postfix-compact">53+2*</span>
+              </div>
+            </div>
+            <div class="summary-tile result-tile">
+              <span class="tile-label">Final Answer</span>
+              <code class="tile-value result-number" id="res-answer">16</code>
+            </div>
+            <div class="summary-tile">
+              <span class="tile-label">Total Trace Steps</span>
+              <code class="tile-value" id="res-steps-count">13 Steps</code>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Controller & Phase Tabs -->
+        <div class="glass-card stepper-bar" id="stepper-bar">
+          <div class="phase-tabs" role="tablist" aria-label="Evaluation Phases">
+            <button type="button" class="phase-tab active" data-phase="all" role="tab" aria-selected="true">
+              All Steps (Full Pipeline)
+            </button>
+            <button type="button" class="phase-tab" data-phase="conversion" role="tab" aria-selected="false">
+              1. Infix → Postfix
+            </button>
+            <button type="button" class="phase-tab" data-phase="evaluation" role="tab" aria-selected="false">
+              2. Postfix Evaluation
+            </button>
+          </div>
+
+          <div class="stepper-controls">
+            <button type="button" id="prev-step-btn" class="btn btn-glass btn-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+              Previous Step
+            </button>
+            <button type="button" id="play-pause-btn" class="btn btn-primary btn-sm">
+              <svg id="play-icon" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="play-btn-text">Auto Play</span>
+            </button>
+            <button type="button" id="next-step-btn" class="btn btn-glass btn-sm">
+              Next Step
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" id="reset-step-btn" class="btn btn-glass btn-sm">Reset</button>
+            <button type="button" id="end-step-btn" class="btn btn-glass btn-sm">Final Step</button>
+          </div>
+        </div>
+
+        <!-- Main Studio Grid: Stack Visualizer + Step Explanation & Token Tape -->
+        <div class="studio-grid">
+          <!-- Left Column: Animated Stack Visualization -->
+          <div class="glass-card stack-card">
+            <div class="card-top">
+              <div>
+                <h3 class="card-title">Live Stack Visualization</h3>
+                <p class="card-subtitle" id="stack-purpose-label">Operator Stack (Infix → Postfix)</p>
+              </div>
+              <span class="status-pill status-idle" id="stack-status-badge">EMPTY</span>
+            </div>
+
+            <!-- Operation Indicator -->
+            <div class="stack-op-bar">
+              <div class="op-pill">
+                <span class="op-key">Operation:</span>
+                <strong id="last-op-badge" class="op-val">READY</strong>
+              </div>
+              <div class="op-pill">
+                <span class="op-key">TOP Index:</span>
+                <strong id="top-pointer-val" class="op-val">-1</strong>
+              </div>
+              <div class="op-pill">
+                <span class="op-key">Size:</span>
+                <strong id="stack-size-val" class="op-val">0</strong>
+              </div>
+            </div>
+
+            <!-- ALU Operation Box (Shows Pop A op Pop B = Result during evaluation) -->
+            <div class="alu-box" id="alu-box">
+              <span class="alu-label">ALU Computation</span>
+              <div class="alu-equation" id="alu-equation">Waiting for operator...</div>
+            </div>
+
+            <!-- Visual Stack Container -->
+            <div class="stack-stage">
+              <div class="stack-wall">
+                <div class="stack-items" id="stack-items">
+                  <div class="stack-empty-state" id="stack-empty-state">
+                    <span>Stack is Empty (TOP = -1)</span>
+                    <small>Press Next Step or Auto Play to watch PUSH &amp; POP</small>
+                  </div>
+                </div>
+                <div class="stack-base">STACK MEMORY BASE [0]</div>
+              </div>
+            </div>
+
+            <!-- Stack Action Log -->
+            <div class="stack-footer-note" id="stack-footer-note">
+              LIFO Principle: Elements are pushed onto and popped from the top only.
+            </div>
+          </div>
+
+          <!-- Right Column: Step-by-Step Narration + Token Tape + Trace Table -->
+          <div class="studio-right">
+            <!-- Current Step Card -->
+            <div class="glass-card step-detail-card">
+              <div class="step-meta">
+                <span class="phase-badge" id="step-phase-badge">PHASE 1 • CONVERSION</span>
+                <span class="step-counter" id="step-counter-label">Step 0 of 0</span>
+              </div>
+
+              <div class="progress-track">
+                <div class="progress-fill" id="step-progress-fill" style="width: 0%"></div>
+              </div>
+
+              <h3 class="step-headline" id="step-headline">Ready to trace expression</h3>
+              <p class="step-explanation" id="step-explanation">
+                Click <strong>Next Step</strong> or <strong>Auto Play</strong> to walk through how EXPRIX converts infix to postfix and evaluates it using the stack.
+              </p>
+
+              <!-- Token Tape -->
+              <div class="tape-section">
+                <div class="tape-header">
+                  <span id="tape-title">Input Token Stream</span>
+                  <span class="tape-legend">
+                    <i class="dot-done"></i> Done
+                    <i class="dot-active"></i> Current
+                    <i class="dot-pending"></i> Upcoming
+                  </span>
+                </div>
+                <div class="token-tape" id="token-tape"></div>
+              </div>
+
+              <!-- Live Output Buffer (during conversion) / Result Register -->
+              <div class="output-buffer-row">
+                <span class="buffer-label" id="buffer-label">Postfix Output Buffer:</span>
+                <div class="buffer-tokens" id="buffer-tokens">
+                  <span class="muted-placeholder">Empty</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabular Trace (Conversion & Evaluation Tables) -->
+            <div class="glass-card trace-table-card">
+              <div class="trace-header">
+                <h3 class="card-title">Step-by-Step Execution Log</h3>
+                <div class="trace-subtabs">
+                  <button type="button" class="trace-tab active" data-table="conversion">Infix → Postfix Table</button>
+                  <button type="button" class="trace-tab" data-table="evaluation">Postfix Evaluation Table</button>
+                </div>
+              </div>
+
+              <div class="table-scroll" id="conversion-table-wrap">
+                <table class="trace-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Token</th>
+                      <th>Action</th>
+                      <th>Operator Stack</th>
+                      <th>Postfix Output</th>
+                    </tr>
+                  </thead>
+                  <tbody id="conversion-tbody"></tbody>
+                </table>
+              </div>
+
+              <div class="table-scroll hidden" id="evaluation-table-wrap">
+                <table class="trace-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Token</th>
+                      <th>Action</th>
+                      <th>Operand Stack</th>
+                      <th>Operation</th>
+                    </tr>
+                  </thead>
+                  <tbody id="evaluation-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculation History -->
+        <div class="glass-card history-card">
+          <div class="history-header">
+            <div>
+              <h3 class="card-title">Calculation History</h3>
+              <p class="card-subtitle">Click any previous expression to reload its full stack trace.</p>
+            </div>
+            <button type="button" id="clear-history-btn" class="btn btn-glass btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+              Clear History
+            </button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="history-empty">No calculations yet. Evaluate an expression above to record it here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: LEARN DATA STRUCTURES ==================== -->
+    <section id="learn" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Educational Guide</span>
+          <h2 class="section-title">Learn the Stack Data Structure</h2>
+          <p class="section-desc">Master the core LIFO concepts that power expression evaluation, function calls, and compiler parsing.</p>
+        </div>
+
+        <div class="learn-grid">
+          <!-- Concept Cards -->
+          <div class="glass-card learn-card">
+            <div class="learn-num">01</div>
+            <h3>What is a Stack?</h3>
+            <p>
+              A <strong>Stack</strong> is a linear Abstract Data Type (ADT) that stores elements in a sequential order where insertions and deletions happen at only one end, called the <strong>TOP</strong>. Think of a stack of plates: you can only add a plate to the top or remove the topmost plate.
+            </p>
+            <div class="diagram-box">
+              <div class="diagram-stack-mini">
+                <div class="d-item top-item">30 <span>← TOP</span></div>
+                <div class="d-item">20</div>
+                <div class="d-item">10</div>
+                <div class="d-base">Base</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card learn-card">
+            <div class="learn-num">02</div>
+            <h3>What is LIFO?</h3>
+            <p>
+              <strong>LIFO</strong> stands for <strong>Last In, First Out</strong>. The element pushed onto the stack most recently is always the first one to be popped off. Unlike an array where any index is accessible randomly, a stack enforces disciplined access at <code>TOP</code>.
+            </p>
+            <div class="diagram-box lifo-diagram">
+              <div class="lifo-flow">
+                <span class="lifo-pill in">PUSH 1st: A</span>
+                <span class="lifo-pill in">PUSH 2nd: B</span>
+                <span class="lifo-pill in accent">PUSH 3rd: C</span>
+              </div>
+              <div class="lifo-arrow">⇄</div>
+              <div class="lifo-flow">
+                <span class="lifo-pill out accent">POP 1st: C</span>
+                <span class="lifo-pill out">POP 2nd: B</span>
+                <span class="lifo-pill out">POP 3rd: A</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card learn-card">
+            <div class="learn-num">03</div>
+            <h3>PUSH Operation — O(1)</h3>
+            <p>
+              <strong>PUSH</strong> inserts a new element at the top of the stack. First, it checks for <strong>Stack Overflow</strong> (if fixed capacity is full). Otherwise, it increments <code>TOP = TOP + 1</code> and assigns <code>stack[TOP] = value</code>.
+            </p>
+            <pre class="mini-code">if (top == MAX - 1) → Overflow
+else stack[++top] = item;</pre>
+          </div>
+
+          <div class="glass-card learn-card">
+            <div class="learn-num">04</div>
+            <h3>POP Operation — O(1)</h3>
+            <p>
+              <strong>POP</strong> removes and returns the topmost element. First, it checks for <strong>Stack Underflow</strong> (<code>top == -1</code>). Otherwise, it reads <code>stack[top]</code> and decrements <code>top = top - 1</code>.
+            </p>
+            <pre class="mini-code">if (top == -1) → Underflow
+else return stack[top--];</pre>
+          </div>
+
+          <div class="glass-card learn-card">
+            <div class="learn-num">05</div>
+            <h3>Stack Applications</h3>
+            <ul class="styled-list">
+              <li><strong>Expression Evaluation:</strong> Infix, Postfix &amp; Prefix parsing.</li>
+              <li><strong>Function Call Stack:</strong> Storing return addresses &amp; local variables.</li>
+              <li><strong>Undo / Redo Systems:</strong> Text editors, Photoshop, IDEs.</li>
+              <li><strong>Browser History:</strong> Back &amp; Forward page navigation.</li>
+              <li><strong>Balanced Parentheses:</strong> Compiler syntax &amp; bracket checking.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card learn-card">
+            <div class="learn-num">06</div>
+            <h3>Why Stack for Expressions?</h3>
+            <p>
+              In human notation (<code>(5+3)*2</code>), operator precedence and nested parentheses determine order of operations—not left-to-right position. A stack temporarily holds pending operators until higher-precedence operations or closing parentheses resolve them in linear <strong>O(n)</strong> time, and then stores intermediate operands cleanly during postfix evaluation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Mini Stack Sandbox -->
+        <div class="glass-card sandbox-card">
+          <div class="sandbox-info">
+            <span class="section-eyebrow">Hands-On Practice</span>
+            <h3>Interactive LIFO Stack Sandbox</h3>
+            <p>Test PUSH, POP, and PEEK manually to observe how <code>TOP</code> moves and how Overflow/Underflow behave (Max Capacity: 6).</p>
+            <div class="sandbox-controls">
+              <input type="text" id="sandbox-input" class="sandbox-input" placeholder="Value (e.g. 42)" maxlength="6" />
+              <button type="button" id="sandbox-push-btn" class="btn btn-primary btn-sm">PUSH</button>
+              <button type="button" id="sandbox-pop-btn" class="btn btn-glass btn-sm">POP</button>
+              <button type="button" id="sandbox-peek-btn" class="btn btn-glass btn-sm">PEEK</button>
+              <button type="button" id="sandbox-clear-btn" class="btn btn-glass btn-sm">Reset</button>
+            </div>
+            <div class="sandbox-msg" id="sandbox-msg">Status: Stack initialized with [10, 20]. TOP = 1.</div>
+          </div>
+          <div class="sandbox-visual">
+            <div class="sandbox-stack-box" id="sandbox-stack-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4: ALGORITHMS ==================== -->
+    <section id="algorithms" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Core Logic</span>
+          <h2 class="section-title">Algorithms &amp; Pseudocode</h2>
+          <p class="section-desc">Clear, beginner-friendly step-by-step algorithms for both Infix-to-Postfix conversion and Postfix evaluation.</p>
+        </div>
+
+        <!-- Precedence Reference Strip -->
+        <div class="glass-card precedence-strip">
+          <span class="prec-title">Operator Precedence &amp; Associativity:</span>
+          <div class="prec-badges">
+            <span class="prec-item"><strong>Level 2 (High):</strong> <code>*</code> <code>/</code> <code>%</code> (Left-to-Right)</span>
+            <span class="prec-item"><strong>Level 1 (Low):</strong> <code>+</code> <code>-</code> (Left-to-Right)</span>
+            <span class="prec-item"><strong>Grouping:</strong> <code>(</code> <code>)</code> Overrides Precedence</span>
+          </div>
+        </div>
+
+        <div class="algo-grid">
+          <!-- Algorithm 1 -->
+          <div class="glass-card algo-card">
+            <div class="algo-header">
+              <div>
+                <span class="algo-badge">Algorithm 1</span>
+                <h3>Infix to Postfix Conversion</h3>
+              </div>
+              <button type="button" class="btn btn-glass btn-xs copy-algo-btn" data-target="algo1-code">Copy Pseudocode</button>
+            </div>
+            <ol class="algo-steps">
+              <li>Initialize an empty operator stack <code>S</code> and an empty output list <code>Postfix</code>.</li>
+              <li>Scan the infix expression token by token from left to right.</li>
+              <li>If the token is an <strong>operand</strong> (number), append it directly to <code>Postfix</code>.</li>
+              <li>If the token is <code>'('</code>, push it onto <code>S</code>.</li>
+              <li>If the token is <code>')'</code>, pop operators from <code>S</code> to <code>Postfix</code> until <code>'('</code> is encountered, then discard <code>'('</code>.</li>
+              <li>If the token is an <strong>operator</strong>, while <code>S</code> is not empty and <code>precedence(top(S)) &ge; precedence(token)</code>, pop from <code>S</code> to <code>Postfix</code>; then push the current operator onto <code>S</code>.</li>
+              <li>After scanning all tokens, pop any remaining operators from <code>S</code> to <code>Postfix</code>.</li>
+            </ol>
+            <pre class="pseudocode" id="algo1-code"><code>FUNCTION InfixToPostfix(infixTokens):
+  stack = empty Stack
+  postfix = empty List
+
+  FOR each token IN infixTokens:
+    IF token is Operand:
+      postfix.append(token)
+    ELSE IF token == '(':
+      stack.push(token)
+    ELSE IF token == ')':
+      WHILE NOT stack.isEmpty() AND stack.peek() != '(':
+        postfix.append(stack.pop())
+      stack.pop() // Remove '('
+    ELSE IF token is Operator:
+      WHILE NOT stack.isEmpty() AND stack.peek() != '('
+            AND precedence(stack.peek()) &gt;= precedence(token):
+        postfix.append(stack.pop())
+      stack.push(token)
+
+  WHILE NOT stack.isEmpty():
+    postfix.append(stack.pop())
+
+  RETURN postfix</code></pre>
+          </div>
+
+          <!-- Algorithm 2 -->
+          <div class="glass-card algo-card">
+            <div class="algo-header">
+              <div>
+                <span class="algo-badge blue">Algorithm 2</span>
+                <h3>Postfix Expression Evaluation</h3>
+              </div>
+              <button type="button" class="btn btn-glass btn-xs copy-algo-btn" data-target="algo2-code">Copy Pseudocode</button>
+            </div>
+            <ol class="algo-steps">
+              <li>Initialize an empty operand stack <code>S</code>.</li>
+              <li>Scan the postfix expression token by token from left to right.</li>
+              <li>If the token is an <strong>operand</strong> (number), push its numeric value onto <code>S</code>.</li>
+              <li>If the token is a <strong>binary operator</strong> (<code>+ - * / %</code>):
+                <ul>
+                  <li>Pop the top element as <code>operand2</code> (right operand).</li>
+                  <li>Pop the next element as <code>operand1</code> (left operand).</li>
+                  <li>Compute <code>result = operand1 op operand2</code> (check division by zero for <code>/</code> and <code>%</code>).</li>
+                  <li>Push <code>result</code> back onto <code>S</code>.</li>
+                </ul>
+              </li>
+              <li>After all tokens are scanned, the single value left at the top of <code>S</code> is the final answer.</li>
+            </ol>
+            <pre class="pseudocode" id="algo2-code"><code>FUNCTION EvaluatePostfix(postfixTokens):
+  stack = empty Stack
+
+  FOR each token IN postfixTokens:
+    IF token is Number:
+      stack.push(toNumber(token))
+    ELSE IF token is Operator:
+      operand2 = stack.pop() // Right operand
+      operand1 = stack.pop() // Left operand
+
+      IF (token == '/' OR token == '%') AND operand2 == 0:
+        THROW DivisionByZeroError
+
+      result = applyOperator(operand1, token, operand2)
+      stack.push(result)
+
+  RETURN stack.pop() // Final evaluated answer</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 5: ABOUT PROJECT ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Project Documentation</span>
+          <h2 class="section-title">About EXPRIX</h2>
+          <p class="section-desc">Academic overview and engineering architecture for our 3rd Semester Data Structures &amp; Applications (DSA) mini-project.</p>
+        </div>
+
+        <!-- Project Summary Banner -->
+        <div class="glass-card project-meta-banner">
+          <div class="meta-item">
+            <span>Project Name</span>
+            <strong>EXPRIX</strong>
+          </div>
+          <div class="meta-item">
+            <span>Project Title</span>
+            <strong>Expression Evaluation System</strong>
+          </div>
+          <div class="meta-item">
+            <span>Subject</span>
+            <strong>Data Structures &amp; Applications (DSA)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Core Concept</span>
+            <strong>Stack Data Structure (LIFO)</strong>
+          </div>
+          <div class="meta-item">
+            <span>Academic Level</span>
+            <strong>3rd Semester Engineering</strong>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card about-card">
+            <h3>Problem Statement</h3>
+            <p>
+              Mathematical expressions written in standard human-readable <em>Infix</em> notation (e.g., <code>(5+3)*2</code>) cannot be evaluated in a single left-to-right pass by computers because operators have different precedence levels and parentheses alter execution order. Students also struggle to visualize internal stack transitions during dry-run tracing.
+            </p>
+          </div>
+
+          <div class="glass-card about-card">
+            <h3>Objectives</h3>
+            <ul class="styled-list">
+              <li>Implement an accurate Stack-driven Infix-to-Postfix converter.</li>
+              <li>Evaluate Postfix expressions supporting <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, and parentheses.</li>
+              <li>Visualize every <code>PUSH</code>, <code>POP</code>, and <code>TOP</code> pointer update interactively.</li>
+              <li>Provide clear error diagnostics for malformed syntax and division by zero.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card about-card">
+            <h3>Data Structure Used</h3>
+            <p>
+              The <strong>Stack</strong> Abstract Data Type operating under the <strong>LIFO (Last In, First Out)</strong> principle. Two logical stack roles are used:
+            </p>
+            <ul class="styled-list">
+              <li><strong>Operator Stack:</strong> Holds operators and <code>'('</code> delimiters during Infix-to-Postfix conversion.</li>
+              <li><strong>Operand Stack:</strong> Holds numeric operands and intermediate results during Postfix evaluation.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card about-card">
+            <h3>Working Principle</h3>
+            <p>
+              The system processes input in two deterministic passes: first tokenizing and converting the Infix string into unambiguous Postfix form using operator precedence rules, and second scanning the Postfix tokens to push operands and apply binary operators on popped pairs until a single final result remains on the stack.
+            </p>
+          </div>
+
+          <div class="glass-card about-card">
+            <h3>Real-World Applications</h3>
+            <ul class="styled-list">
+              <li><strong>Compiler Design:</strong> Lexical parsing and intermediate code generation.</li>
+              <li><strong>Scientific Calculators:</strong> Formula parsing and RPN evaluation engines.</li>
+              <li><strong>Spreadsheet Engines:</strong> Evaluating nested cell formulas (Excel, Sheets).</li>
+              <li><strong>Virtual Machines:</strong> Stack-based bytecode execution (JVM, Python VM).</li>
+            </ul>
+          </div>
+
+          <div class="glass-card about-card">
+            <h3>Advantages</h3>
+            <ul class="styled-list">
+              <li>Eliminates parentheses ambiguity once converted to Postfix.</li>
+              <li>Runs in linear <strong>O(n)</strong> time complexity with minimal memory overhead.</li>
+              <li>Deterministic, easy-to-debug execution pipeline.</li>
+              <li>Visual traceability bridges textbook theory and live software behavior.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card conclusion-card">
+          <div>
+            <h3>Conclusion &amp; Implementation Architecture</h3>
+            <p>
+              <strong>EXPRIX</strong> demonstrates how the simple yet powerful <strong>Stack</strong> data structure solves complex mathematical expression parsing cleanly and efficiently. This web application uses pure <strong>HTML, CSS, and JavaScript</strong> for interactive visualization, kept cleanly separate from the standalone <strong>C programming implementation</strong> (<code>c-implementation/expr_eval.c</code>) prepared for 3rd Semester DSA lab evaluation.
+            </p>
+          </div>
+          <a href="#evaluator" class="btn btn-primary">Back to Evaluator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>EXPRIX</strong> — Expression Evaluation System
+      </div>
+      <div class="footer-meta">
+        3rd Semester Engineering • Data Structures and Applications (DSA) • Stack Mini-Project
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/stack-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
